@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <CameraPackageVersion>9.0.0</CameraPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+    <!-- Downloaded, not referenced: every platform's assembly can be read without any .NET MAUI workload -->
+    <PackageDownload Include="CommunityToolkit.Maui.Camera" Version="[$(CameraPackageVersion)]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- NuGetPackageRoot has no trailing slash when the NUGET_PACKAGES variable has none -->
+    <None Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))communitytoolkit.maui.camera/$(CameraPackageVersion)/lib/*/CommunityToolkit.Maui.Camera.dll"
+          Link="camera/%(RecursiveDir)CommunityToolkit.Maui.Camera.dll"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
