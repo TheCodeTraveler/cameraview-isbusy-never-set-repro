@@ -126,3 +126,5 @@ public class CameraBusyPage : ContentPage
 	}
 }
 ```
+
+Issue: CommunityToolkit/Maui#3614 (https://github.com/CommunityToolkit/Maui/issues/3614)
